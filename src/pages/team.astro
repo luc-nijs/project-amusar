@@ -1,28 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// Three groups, as on the SAMuSe team page.
+// lines: the text under the name. link: uni.lu profile (optional).
+// pos: which part of the photo stays in the frame (optional).
+const groups = [
+  {
+    id: 'pis', title: 'Principal Investigators',
+    people: [
+      { name: 'Luc Nijs', img: 'team-luc-nijs.jpg', lines: ['Associate Professor in Early Childhood Music Education', 'Department of Education and Social Work'], link: 'https://www.uni.lu/fhse-en/people/luc-nijs/' },
+      { name: 'Jean Botev', img: 'team-jean-botev.jpg', lines: ['Research Scientist', 'Department of Computer Science'], link: 'https://www.uni.lu/fstm-en/people/jean-botev/', pos: '54% 30%' },
+    ],
+  },
+  {
+    id: 'phds', title: 'PhD Students',
+    people: [
+      { name: 'N.N.', img: 'team-nn.svg', lines: ['PhD student', 'Department of Education and Social Work'] },
+      { name: 'N.N.', img: 'team-nn.svg', lines: ['PhD student', 'Department of Computer Science'] },
+    ],
+  },
+  {
+    id: 'collaborators', title: 'Collaborators',
+    people: [
+      { name: 'Bahareh Behzadaval', img: 'team-bahareh-behzadaval.jpg', lines: ['PhD student', 'Department of Education and Social Work'], link: 'https://www.uni.lu/fhse-en/people/bahareh-behzadaval/', pos: '49% 25%' },
+    ],
+  },
+];
 ---
 <Base title="Team" path="/team">
   <section class="page">
     <div class="wrap">
       <h1>Team</h1>
-      <div class="people">
-        <div class="person">
-          <img src="/images/team-luc-nijs.jpg" alt="Luc Nijs" width="266" height="400" />
-          <div>
-          <p class="name">Luc Nijs</p>
-          <p class="role">Faculty of Humanities, Education and Social Sciences</p>
-          <a href="https://www.uni.lu/fhse-en/people/luc-nijs/" target="_blank" rel="noopener">View profile</a>
-          </div>
-        </div>
-        <div class="person">
-          <img src="/images/team-jean-botev.jpg" alt="Jean Botev" width="768" height="512" />
-          <div>
-          <p class="name">Jean Botev</p>
-          <p class="role">Faculty of Science, Technology and Medicine</p>
-          <a href="https://www.uni.lu/fstm-en/people/jean-botev/" target="_blank" rel="noopener">View profile</a>
-          </div>
-        </div>
+      <div class="team-btns">
+        {groups.map((g) => <a class="btn line" href={`#${g.id}`}>{g.title}</a>)}
       </div>
+      {groups.map((g) => (
+        <div class="team-group">
+          <h2 id={g.id}>{g.title}</h2>
+          <div class="people">
+            {g.people.map((p) => (
+              <div class="person">
+                <img src={`/images/${p.img}`} alt={p.name === 'N.N.' ? 'Position open' : p.name} loading="lazy" style={p.pos ? `object-position: ${p.pos}` : undefined} />
+                <div>
+                  <p class="name">{p.name}</p>
+                  {p.lines.map((l) => <p class="role">{l}</p>)}
+                  {p.link && <a href={p.link} target="_blank" rel="noopener">View profile</a>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </section>
 </Base>

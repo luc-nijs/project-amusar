@@ -98,11 +98,18 @@ p { margin: 0; }
 .project-body .text p { color: var(--navy); }
 
 /* ---------- team ---------- */
+.team-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+.btn.line { background: #fff; color: var(--navy); border: 1px solid var(--red); font-weight: 700; }
+.btn.line:hover { background: var(--red); color: #fff; }
+.team-group { margin-bottom: 44px; }
+.team-group h2 { font-size: 26px; color: var(--red); margin-bottom: 22px; scroll-margin-top: 20px; }
 .people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
 .person { border-top: 4px solid var(--red); padding-top: 18px; display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: start; }
-.person img { width: 140px; height: 190px; object-fit: cover; object-position: 54% 30%; }
+.person img { width: 140px; height: 190px; object-fit: cover; object-position: 50% 20%; }
 .person .name { font-size: 20px; font-weight: 800; }
-.person .role { color: var(--gray); margin: 2px 0 10px; }
+.person .name { margin-bottom: 6px; }
+.person .role { color: var(--gray); line-height: 1.45; }
+.person .role:last-of-type { margin-bottom: 10px; }
 .person a { color: var(--red); font-weight: 700; }
 
 /* ---------- contact ---------- */
