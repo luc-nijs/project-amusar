@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Home" path="/">
+  <!-- News frame, as on SAMuSe. For now one example item; later it will read a sheet (Content Desk). -->
+  <section class="news">
+    <div class="wrap">
+      <div class="news-box">
+        <h2>News</h2>
+        <div class="news-item">
+          <p><b>We are hiring!</b> One PhD student in Computer Sciences, One PhD student in Educational Sciences.</p>
+          <span class="more">Call →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl">
+    <div class="wrap">
+      <h2>Highlights</h2>
+      <div class="cards">
+        <p class="card">AMuSAR explores the potential of <b>augmented reality (AR)</b> to foster <b>rhythm skill acquisition</b> in music</p>
+        <p class="card tint">It introduces and investigates <b>collaborative, multimodal AR support</b> in general music education, where most AR applications are single-user</p>
+        <p class="card">It brings together <b>music psychology and pedagogy</b> with <b>human-computer interaction and mediated reality</b></p>
+      </div>
+      <p class="more"><a class="btn wide" href="/project">Read more about the project</a></p>
+    </div>
+  </section>
+
+  <section class="glance">
+    <div class="wrap">
+      <div class="box">
+        <div><p class="label">Start date</p><p class="value">1 March 2027</p></div>
+        <div><p class="label">Duration</p><p class="value">48 months</p></div>
+        <div><p class="label">Funding</p><p class="value">Institute for Advanced Studies, University of Luxembourg</p></div>
+      </div>
+    </div>
+  </section>
+</Base>

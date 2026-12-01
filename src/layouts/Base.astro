@@ -1,0 +1,67 @@
+---
+import '../styles/site.css';
+import { nav } from '../data/nav.js';
+
+interface Props { title: string; description?: string; path: string }
+const { title, description = 'AMuSAR — Augmented Music Skill Acquisition in Rhythm. A research project at the University of Luxembourg.', path } = Astro.props;
+const fullTitle = path === '/' ? 'AMuSAR | Augmented Music Skill Acquisition in Rhythm' : `${title} | AMuSAR`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,700;0,6..12,800;1,6..12,300&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap head">
+        <p class="brand"><a href="/">AMuS<span>AR</span></a></p>
+        <p class="tagline"><em>A</em>ugmented <em>Mu</em>sic <em>S</em>kill <em>A</em>cquisition in <em>R</em>hythm</p>
+      </div>
+      <nav class="menu" aria-label="Site">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-list">Menu</button>
+        <ul id="menu-list">
+          {nav.map((item) => (
+            <li class:list={[{ on: item.href === path }]}>
+              <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="rule"></div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="logos">
+          <img src="/images/logo-unilu.jpg" alt="Université du Luxembourg" width="93" height="56" />
+          <img src="/images/logo-ias.png" alt="Université du Luxembourg – Institute for Advanced Studies (IAS)" width="356" height="56" />
+          <img src="/images/logo-vrarlab.png" alt="VR/AR Lab, Université du Luxembourg" width="245" height="56" />
+        </div>
+        <p>Copyright © Université du Luxembourg 2026. All rights reserved</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('.menu-toggle');
+        b.addEventListener('click', function () {
+          var open = b.getAttribute('aria-expanded') === 'true';
+          b.setAttribute('aria-expanded', String(!open));
+          document.querySelector('.menu').classList.toggle('open', !open);
+        });
+      })();
+    </script>
+  </body>
+</html>
