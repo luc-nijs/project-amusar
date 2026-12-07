@@ -4,6 +4,7 @@ import { nav } from '../data/nav.js';
 
 interface Props { title: string; description?: string; path: string }
 const { title, description = 'AMuSAR — Augmented Music Skill Acquisition in Rhythm. A research project at the University of Luxembourg.', path } = Astro.props;
+const canonical = new URL(path === '/' ? '/' : `${path}/`, Astro.site ?? 'https://www.project-amusar.lu').href;
 const fullTitle = path === '/' ? 'AMuSAR | Augmented Music Skill Acquisition in Rhythm' : `${title} | AMuSAR`;
 ---
 <!doctype html>
@@ -13,7 +14,7 @@ const fullTitle = path === '/' ? 'AMuSAR | Augmented Music Skill Acquisition in 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
