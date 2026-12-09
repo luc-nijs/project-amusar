@@ -2,10 +2,32 @@
 import '../styles/site.css';
 import { nav } from '../data/nav.js';
 
-interface Props { title: string; description?: string; path: string }
-const { title, description = 'AMuSAR — Augmented Music Skill Acquisition in Rhythm. A research project at the University of Luxembourg.', path } = Astro.props;
-const canonical = new URL(path === '/' ? '/' : `${path}/`, Astro.site ?? 'https://www.project-amusar.lu').href;
+interface Props { title: string; description?: string; path: string; noindex?: boolean }
+const { title, description = 'AMuSAR (Augmented Music Skill Acquisition in Rhythm) is a research project at the University of Luxembourg on collaborative, multimodal augmented reality for learning rhythm in music education.', path, noindex = false } = Astro.props;
+const site = Astro.site ?? 'https://www.project-amusar.lu';
+const canonical = new URL(path === '/' ? '/' : `${path}/`, site).href;
 const fullTitle = path === '/' ? 'AMuSAR | Augmented Music Skill Acquisition in Rhythm' : `${title} | AMuSAR`;
+const ogImage = new URL('/images/og-amusar.jpg', site).href;
+
+// Structured data for search engines (home and project page): the research project and its people.
+const projectData = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchProject',
+  name: 'AMuSAR – Augmented Music Skill Acquisition in Rhythm',
+  alternateName: 'AMuSAR',
+  url: new URL('/', site).href,
+  description: 'AMuSAR explores the potential of augmented reality (AR) to foster rhythm skill acquisition in music, through collaborative, multimodal AR support in general music education.',
+  startDate: '2027-03-01',
+  image: ogImage,
+  keywords: 'augmented reality, rhythm, music education, skill acquisition, embodied music learning, human-computer interaction, mediated reality',
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'University of Luxembourg', url: 'https://www.uni.lu' },
+  funder: { '@type': 'Organization', name: 'Institute for Advanced Studies, University of Luxembourg' },
+  member: [
+    { '@type': 'Person', name: 'Luc Nijs', jobTitle: 'Associate Professor in Early Childhood Music Education', sameAs: ['https://www.uni.lu/fhse-en/people/luc-nijs/'] },
+    { '@type': 'Person', name: 'Jean Botev', jobTitle: 'Research Scientist', sameAs: ['https://www.uni.lu/fstm-en/people/jean-botev/'] },
+  ],
+  sameAs: ['https://www.uni.lu/fhse-en/research-projects/amusar/'],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -14,7 +36,19 @@ const fullTitle = path === '/' ? 'AMuSAR | Augmented Music Skill Acquisition in 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="keywords" content="AMuSAR, augmented reality, rhythm, music education, skill acquisition, University of Luxembourg, IAS, VR/AR Lab" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AMuSAR" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A young drummer wearing red glasses" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {(path === '/' || path === '/project') && <script type="application/ld+json" set:html={JSON.stringify(projectData).replace(/</g, '\\u003c')} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
