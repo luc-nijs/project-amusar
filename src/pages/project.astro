@@ -2,6 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { literature } from '../data/literature.js';
 // Text from the AMuSAR page on uni.lu (FHSE research projects).
+// References: team members are bold in the author part (everything before the year).
+const reference = (text) => {
+  const year = text.indexOf(' (');
+  const authors = text.slice(0, year).replace(/Nijs, L\.|Botev, J\.|Behzadaval, B\./g, '<b>$&</b>');
+  return (authors + text.slice(year)).replace(/&/g, '&amp;');
+};
 ---
 <Base title="Project" path="/project" description="About AMuSAR: how collaborative, multimodal augmented reality can support rhythm skill acquisition in general music education. A four-year project at the University of Luxembourg, funded by the Institute for Advanced Studies.">
   <section class="page">
@@ -26,7 +32,7 @@ import { literature } from '../data/literature.js';
       <h2>Relevant Literature by the Principal Investigators</h2>
       <ul>
         {literature.map((item) => (
-          <li><Fragment set:html={item.text.replace(/&/g, '&amp;')} />{item.doi && <Fragment>{' '}<a href={`https://doi.org/${item.doi}`} target="_blank" rel="noopener">https://doi.org/{item.doi}</a></Fragment>}</li>
+          <li><Fragment set:html={reference(item.text)} />{item.doi && <Fragment>{' '}<a href={`https://doi.org/${item.doi}`} target="_blank" rel="noopener">https://doi.org/{item.doi}</a></Fragment>}</li>
         ))}
       </ul>
     </div>
