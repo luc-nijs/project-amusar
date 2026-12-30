@@ -100,6 +100,7 @@ p { margin: 0; }
 .literature h2 { color: var(--red); font-size: 26px; }
 .literature ul { margin: 20px 0 0; padding: 0; list-style: none; }
 .literature li { margin-bottom: 12px; padding-left: 28px; text-indent: -28px; overflow-wrap: anywhere; }
+.literature b { font-weight: 600; }
 .literature a:hover { color: var(--red); }
 
 /* ---------- team ---------- */
