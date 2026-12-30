@@ -24,16 +24,11 @@ import { literature } from '../data/literature.js';
     </div>
     <div class="wrap literature" id="literature">
       <h2>Relevant Literature by the Principal Investigators</h2>
-      {literature.map((person) => (
-        <Fragment>
-          <h3>{person.name}</h3>
-          <ul>
-            {person.items.map((item) => (
-              <li><Fragment set:html={item.text.replace(/&/g, '&amp;')} />{item.doi && <Fragment>{' '}<a href={`https://doi.org/${item.doi}`} target="_blank" rel="noopener">https://doi.org/{item.doi}</a></Fragment>}</li>
-            ))}
-          </ul>
-        </Fragment>
-      ))}
+      <ul>
+        {literature.map((item) => (
+          <li><Fragment set:html={item.text.replace(/&/g, '&amp;')} />{item.doi && <Fragment>{' '}<a href={`https://doi.org/${item.doi}`} target="_blank" rel="noopener">https://doi.org/{item.doi}</a></Fragment>}</li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
