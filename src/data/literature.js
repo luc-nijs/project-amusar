@@ -3,6 +3,7 @@
 // Details checked on doi.org. Leave doi out when there is none yet.
 export const literature = [
   { text: 'Behzadaval, B., Serra Marin, L., & Nijs, L. (2026). Application of visual information in music education digital technologies: A scoping review. <i>Education Sciences, 16</i>(2), Article 309.', doi: '10.3390/educsci16020309' },
+  { text: 'Michałko, A., Campo, A., Nijs, L., Leman, M., & Van Dyck, E. (2022). Toward a meaningful technology for instrumental music education: Teachers’ voice. <i>Frontiers in Education, 7</i>, Article 1027042.', doi: '10.3389/feduc.2022.1027042' },
   { text: 'Nijs, L., & Behzadaval, B. (2024). Laying the foundation for augmented reality in music education. <i>IEEE Access, 12</i>, 100628–100645.', doi: '10.1109/ACCESS.2024.3427698' },
   { text: 'Nijs, L., & Behzadaval, B. (invited). Exploring embodiment through augmented reality in music education. In G. E. McPherson & J. Blackwell (Eds.), <i>The new Oxford handbook of music education</i>. Oxford University Press.' },
   { text: 'Niknam, S., Duraisamy, S., Botev, J., & Leiva, L. A. (2025). Brain signatures of time perception in virtual reality. <i>IEEE Transactions on Visualization and Computer Graphics, 31</i>(5), 2535–2545.', doi: '10.1109/TVCG.2025.3549570' },
